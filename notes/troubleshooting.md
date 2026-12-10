@@ -8,16 +8,16 @@ Problems hit while setting up Rosko, in the order I hit them.
 - **Fix:**
   1. Added the `BUN_INSTALL` and `PATH` lines to `~/.bashrc`.
   2. Symlinked `~/.bun/bin/bun` into `~/.local/bin`.
-  3. Ran `tmux kill-server` and started fresh.
+  3. Ran `tmux kill-server` and started from a fresh terminal.
   4. Ran `bun install` in the plugin folder.
 - **Afterward:** Added `bash -lc` to `rosko-start` as an extra safeguard. It wasn't the original fix.
 - **Check:** `bash -lc 'which bun'` prints a path.
 
 ## "Used disallowed intents"
-- **How I found it:** Ran `bun server.ts` by hand to test the plugin outside Claude Code.
-- **Symptom:** Bot connected, then disconnected with `Used disallowed intents`.
+- **How I found it:** Ran `bun server.ts` by hand in the plugin folder to test it outside Claude Code.
+- **Symptom:** Rosko stayed offline. Running `bun server.ts` by hand printed `discord channel: login failed: Error: Used disallowed intents`. The login was rejected outright; the bot never connected.
 - **Cause:** The plugin requests the privileged Message Content intent, which is off by default.
-- **Fix:** Developer Portal → Bot → Privileged Gateway Intents → turn on **Message Content Intent**.
+- **Fix:** Developer Portal → Bot → Privileged Gateway Intents → turn on **Message Content Intent**. The bot then logged in as Rosko#0364.
 
 ## "Channel notifications skipped"
 - **Symptom:** Bot showed "typing" in Discord, but messages never reached the session. MCP log:
