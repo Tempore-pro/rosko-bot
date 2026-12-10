@@ -1,0 +1,6 @@
+#!/bin/bash
+# Start Rosko in tmux if it isn't running, then show it
+if ! tmux has-session -t rosco 2>/dev/null; then
+  tmux new-session -d -s rosco -c "$HOME/rosko" 'bash -lc "claude --channels plugin:discord@claude-plugins-official"'
+fi
+exec tmux attach -t rosco

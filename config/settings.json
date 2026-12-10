@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_discord_discord__reply",
+      "mcp__plugin_discord_discord__react",
+      "mcp__plugin_discord_discord__edit_message",
+      "mcp__plugin_discord_discord__fetch_messages",
+      "Bash(date *)",
+      "Bash(uptime *)",
+      "Bash(df *)",
+      "Bash(free *)",
+      "Bash(uname *)",
+      "Bash(hostname)",
+      "Bash(systemctl status *)",
+      "Bash(journalctl *)",
+      "Bash(sensors *)",
+      "Bash(docker ps *)",
+      "Bash(docker stats --no-stream *)",
+      "Bash(ping -c *)",
+      "Bash(ip addr *)"
+    ],
+    "ask": [
+      "Bash(sudo *)",
+      "Bash(rm *)"
+    ],
+    "deny": [
+      "Read(~/.claude/channels/discord/.env)"
+    ]
+  }
+}

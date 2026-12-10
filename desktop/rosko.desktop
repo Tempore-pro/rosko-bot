@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Rosko
+Comment=Start or open the Rosko Discord bot
+Exec=/home/harry/.local/bin/rosko-start
+Icon=utilities-terminal
+Terminal=true
+Type=Application
+Categories=Utility;

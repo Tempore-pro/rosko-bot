@@ -1,0 +1,9 @@
+# Discord channel secrets and access lists: never commit
+.env
+.env.*
+access.json
+**/channels/discord/
+
+# Local Claude Code overrides
+settings.local.json
+.claude/settings.local.json
