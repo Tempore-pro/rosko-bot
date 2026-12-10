@@ -50,11 +50,12 @@ The session lives in a detached tmux session, so it keeps running when I close t
 Requirements: Fedora (any Linux with tmux should work), Claude Code, [Bun](https://bun.sh), tmux, and a Discord account.
 
 1. **Create the Discord bot.** In the Discord Developer Portal, create an application and a bot. Under *Bot → Privileged Gateway Intents*, turn on **Message Content Intent**. Invite the bot with an OAuth2 URL (scope `bot`) and open a DM with it.
-2. **Install Bun** and make sure it's on the `PATH` that Claude Code sees (see [Problems I solved](#problems-i-solved)).
-3. **Install the plugin** in Claude Code:
+2. **Install Bun** and make sure it's on the `PATH` that Claude Code sees: the installer only updates `~/.bash_profile`, so also add it to `~/.bashrc` (see [Problems I solved](#problems-i-solved)). Restart tmux (`tmux kill-server`) so it picks up the new `PATH`.
+3. **Install the plugin** in Claude Code, after Bun is installed:
    ```
    /plugin install discord@claude-plugins-official
    ```
+   If a `discord@synced` copy also shows up from your Claude account's synced plugins, disable it in `~/.claude/settings.json`.
 4. **Save the bot token** with `/discord:configure`. It writes the token to `~/.claude/channels/discord/.env`, which stays out of this repo.
 5. **Lock down access** with `/discord:access`: set the DM policy to allowlist and pair only my own Discord account.
 6. **Create the working folder** and copy in the config:
@@ -96,16 +97,16 @@ More detail: [docs/security.md](docs/security.md).
 ## Problems I solved
 
 ### Bun not on PATH for Claude Code
-The plugin's MCP server runs on Bun. I installed Bun with its install script, which puts it in `~/.bun/bin` and adds it to `PATH` only in interactive shell config. Claude Code launched from the desktop launcher or a plain tmux command didn't get that `PATH`, so the MCP server failed to start. The fix was making Bun visible to a login shell, and starting Claude through `bash -lc` in `rosko-start` so the session inherits the full login environment.
+The plugin's MCP server runs on Bun. Bun's install script put it in `~/.bun/bin` and added it to `~/.bash_profile` only, not `~/.bashrc`. Claude Code had been started from a terminal opened before the install, and the tmux server kept that old environment, so the MCP server failed with `Executable not found in $PATH: bun`. The first plugin install had also happened before Bun existed, so its packages were never installed. The fix was adding the `BUN_INSTALL` and `PATH` lines to `~/.bashrc`, symlinking `~/.bun/bin/bun` into `~/.local/bin`, running `tmux kill-server`, starting fresh, and running `bun install` in the plugin folder. The `bash -lc` in `rosko-start` came afterward as an extra safeguard.
 
 ### "Used disallowed intents"
-The bot connected and immediately dropped with `Used disallowed intents`. The plugin requests the Message Content intent, which is privileged and off by default. Turning on **Message Content Intent** in the Developer Portal (*Bot → Privileged Gateway Intents*) fixed it.
+I found this one by running `bun server.ts` by hand to test the plugin outside Claude Code. The bot connected and immediately dropped with `Used disallowed intents`. The plugin requests the Message Content intent, which is privileged and off by default. Turning on **Message Content Intent** in the Developer Portal (*Bot → Privileged Gateway Intents*) fixed it.
 
 ### Synced vs official plugin name mismatch: "Channel notifications skipped"
-The bot came online, but DMs never reached the session and Claude Code logged `Channel notifications skipped`. I had a synced copy of the plugin installed under a different marketplace name, while `--channels` was pointed at `plugin:discord@claude-plugins-official`. The channel only delivers notifications from the plugin whose name matches exactly. Removing the synced copy, installing from `claude-plugins-official`, and using that full name in `--channels` fixed it.
+Two copies of the Discord plugin were installed. `discord@synced` came from my Claude account's synced plugins and was the one actually running, but I'd launched with `--channels plugin:discord@claude-plugins-official`. The bot showed "typing" in Discord, but messages never reached the session. The MCP log said `Channel notifications skipped: you asked for plugin:discord@claude-plugins-official but the installed plugin is discord@synced`. Disabling `discord@synced` in `~/.claude/settings.json` and keeping the official plugin enabled fixed it.
 
 ### settings.local.json override disabling the plugin
-After everything else was fixed, the plugin's tools still didn't load in `~/rosko`. A `.claude/settings.local.json` left over from earlier testing had the plugin disabled, and local settings take precedence over the project's `settings.json`. Deleting that override fixed it. `settings.local.json` is now in `.gitignore`.
+After I disabled the synced copy, Discord disappeared from `/mcp` entirely. `~/.claude/settings.local.json` had `"discord@claude-plugins-official": false`. Because I was running Claude Code from `/home/harry`, that file counted as project-local settings and overrode my user setting. It most likely got there from toggling plugins in the `/plugin` menu while working from my home folder. Removing the entry (the file is now `{}`) and restarting fixed it, and `/mcp` showed the plugin connected. The lesson: run Rosko from its own folder (`~/rosko`), which the launcher now does.
 
 Full notes: [notes/troubleshooting.md](notes/troubleshooting.md).
 
