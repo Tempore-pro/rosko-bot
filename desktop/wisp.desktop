@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Wisp
+Comment=Start or open the Wisp Discord bot
+Exec=/home/harry/.local/bin/wisp-start
+Icon=utilities-terminal
+Terminal=true
+Type=Application
+Categories=Utility;

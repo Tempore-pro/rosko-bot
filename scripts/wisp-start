@@ -1,0 +1,6 @@
+#!/bin/bash
+# Start Wisp in tmux if it isn't running, then show it
+if ! tmux has-session -t wisp 2>/dev/null; then
+  tmux new-session -d -s wisp -c "$HOME/wisp" 'bash -lc "claude --channels plugin:discord@claude-plugins-official"'
+fi
+exec tmux attach -t wisp

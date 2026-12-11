@@ -1,0 +1,2 @@
+#!/bin/bash
+tmux kill-session -t wisp 2>/dev/null && notify-send "Wisp" "Wisp stopped" || notify-send "Wisp" "Wisp wasn't running"

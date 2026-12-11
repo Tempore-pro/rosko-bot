@@ -1,9 +1,9 @@
 # Setup
 
-Step-by-step install of Rosko on a fresh Fedora machine. The README has the short version.
+Step-by-step install of Wisp on a fresh Fedora machine. The README has the short version.
 
 ## 1. Discord bot
-1. Discord Developer Portal → **New Application** → name it (Rosko).
+1. Discord Developer Portal → **New Application** → name it (Wisp).
 2. **Bot** tab → reset and copy the token (keep it out of any repo).
 3. **Bot → Privileged Gateway Intents** → turn on **Message Content Intent**.
 4. **OAuth2 → URL Generator** → scope `bot` → open the URL and add the bot to a server you share, so you can DM it.
@@ -35,23 +35,23 @@ If `/plugin` also lists `discord@synced` (synced from your Claude account), disa
 
 ## 4. Working folder and config
 ```bash
-mkdir -p ~/rosko/.claude
-cp config/CLAUDE.md ~/rosko/CLAUDE.md
-cp config/settings.json ~/rosko/.claude/settings.json
+mkdir -p ~/wisp/.claude
+cp config/CLAUDE.md ~/wisp/CLAUDE.md
+cp config/settings.json ~/wisp/.claude/settings.json
 ```
-Check that no `settings.local.json` disables the plugin, either `~/rosko/.claude/settings.local.json` or, if you ever ran Claude from your home folder, `~/.claude/settings.local.json`.
+Check that no `settings.local.json` disables the plugin, either `~/wisp/.claude/settings.local.json` or, if you ever ran Claude from your home folder, `~/.claude/settings.local.json`.
 
 ## 5. Launchers
 ```bash
-install -m 755 scripts/rosko-start scripts/rosko-stop ~/.local/bin/
+install -m 755 scripts/wisp-start scripts/wisp-stop ~/.local/bin/
 cp desktop/*.desktop ~/.local/share/applications/
 update-desktop-database ~/.local/share/applications 2>/dev/null || true
 ```
 Edit the `Exec=` paths in the `.desktop` files if your home directory isn't `/home/harry`.
 
 ## 6. Run
-- **Start / open:** app menu → *Rosko*, or `rosko-start`. Creates a detached tmux session (named `rosco`) in `~/rosko` running `claude --channels plugin:discord@claude-plugins-official`, then attaches.
-- **Detach:** `Ctrl-b d`. Rosko keeps running.
-- **Stop:** app menu → *Stop Rosko*, or `rosko-stop`.
+- **Start / open:** app menu → *Wisp*, or `wisp-start`. Creates a detached tmux session (named `wisp`) in `~/wisp` running `claude --channels plugin:discord@claude-plugins-official`, then attaches.
+- **Detach:** `Ctrl-b d`. Wisp keeps running.
+- **Stop:** app menu → *Stop Wisp*, or `wisp-stop`.
 
 Send the bot a DM from your phone to test.

@@ -1,4 +1,5 @@
 # Troubleshooting log
+> Written while the bot was named Rosko (renamed to Wisp on 2026-12-10). Kept as-is as a historical log.
 
 Problems hit while setting up Rosko, in the order I hit them.
 

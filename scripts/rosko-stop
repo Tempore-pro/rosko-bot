@@ -1,2 +1,0 @@
-#!/bin/bash
-tmux kill-session -t rosco 2>/dev/null && notify-send "Rosko" "Rosko stopped" || notify-send "Rosko" "Rosko wasn't running"

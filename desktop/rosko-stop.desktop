@@ -1,8 +1,0 @@
-[Desktop Entry]
-Name=Stop Rosko
-Comment=Shut down the Rosko Discord bot
-Exec=/home/harry/.local/bin/rosko-stop
-Icon=process-stop
-Terminal=false
-Type=Application
-Categories=Utility;
